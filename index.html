@@ -3,14 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cycle Systems Builder &middot; SOS 110 In-Class Review 2</title>
-<meta name="description" content="Map a biogeochemical cycle as a system: stocks, flows, causal loops and human impacts, with a model run, saving, and a PDF in the assignment's three sections.">
-<meta property="og:title" content="Cycle Systems Builder">
-<meta property="og:description" content="Map a biogeochemical cycle as stocks, flows and feedback loops, then save it as a PDF. A teaching tool from SOS 110.">
-<meta property="og:type" content="website">
+<title>SOS 110 · In-class Assignment Practice: Mapping a Biogeochemical Cycle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#15201b; --forest:#1A3C34; --forest-mid:#2D6A4F; --green:#40916C;
@@ -261,6 +257,171 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 }
 
 
+/* ══════════ 1 · TITLE ══════════ */
+.ti-slide{background:linear-gradient(170deg,#fbf8f1,#f1e9da); padding:0; overflow:hidden;}
+.ti-art{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+.ti-slide::after{content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(100deg, rgba(251,248,241,.97) 0%, rgba(251,248,241,.9) 34%,
+                             rgba(251,248,241,.35) 55%, rgba(251,248,241,0) 68%);}
+.ti-pool{font:italic 700 15px 'Merriweather',serif; fill:#4a3c2a; letter-spacing:.02em;}
+.ti-proc{font:italic 400 12.5px 'Merriweather',serif; fill:#6b5a44;}
+.ti-tokt{font:800 11px 'Inter',sans-serif; fill:#2f6f6a;}
+@media(prefers-reduced-motion:reduce){ .ti-tok{display:none;} }
+.ti-flow{animation:ti-flow 1.8s linear infinite;}
+@keyframes ti-flow{to{stroke-dashoffset:-30;}}
+@media(prefers-reduced-motion:reduce){ .ti-flow{animation:none;} }
+.ti-root{position:relative; z-index:2; justify-content:center; align-items:flex-start;}
+.ti-mega{font-family:'Merriweather',serif; font-weight:900; color:#24504c;
+  font-size:clamp(2rem,5.2vw,3.9rem); line-height:1.05; letter-spacing:-.02em; margin:.35rem 0 0;}
+.ti-sub{max-width:40ch; margin-top:clamp(.7rem,2vh,1.15rem); color:#4d5a50;
+  font-size:clamp(.92rem,1.55vw,1.18rem); line-height:1.5;}
+.ti-tag{margin-top:clamp(1rem,3vh,1.9rem); font-size:clamp(.7rem,1.1vw,.84rem); font-weight:700;
+  letter-spacing:.05em; color:#6b6450; border-left:3px solid var(--accent); padding-left:.6rem;}
+
+/* ══════════ 3 · THE ASSIGNMENT: a course handout ══════════
+   Typographic, not decorative: hairline rules instead of cards, one accent on
+   the numerals and labels, serif body in justified columns. */
+.ag-slide{background:#fcfcf9;}
+/* the deck's ‹ › buttons own the outer 70px and the page-nav pill floats over
+   the bottom centre, so this text-to-the-edges slide reserves both itself */
+.ag-root{gap:0; padding-inline:clamp(3.2rem,5.8vw,5rem); padding-bottom:2.7rem;}
+.ag-h{margin-bottom:.3rem;}
+.ag-obj{font-family:'Merriweather',serif; font-size:clamp(.74rem,1.16vw,.92rem);
+  line-height:1.55; color:#2b3a34; max-width:112ch;}
+.ag-obj b{font-weight:700; color:var(--forest);} .ag-obj i{font-style:italic;}
+.ag-meta{display:grid; grid-template-columns:auto auto auto 1fr;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:.32rem 0; margin:.3rem 0 .45rem;}
+.ag-meta > div{min-width:0;}
+.ag-meta > div + div{padding-left:clamp(.8rem,1.8vw,1.5rem); margin-left:clamp(.8rem,1.8vw,1.5rem);
+  border-left:1px solid var(--line);}
+.ag-meta dt{font-size:.55rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:.04rem;}
+.ag-meta dd{font-family:'Merriweather',serif; font-size:clamp(.62rem,.95vw,.75rem);
+  line-height:1.42; color:#2f3f38;}
+.ag-meta dd b{font-weight:700; color:var(--forest);}
+.ag-link{font-weight:800; color:var(--accent); text-decoration:none;
+  border-bottom:2px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  transition:border-color .15s ease, background .15s ease;}
+.ag-link:hover,.ag-link:focus-visible{border-bottom-color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 9%, transparent);}
+
+.ag-rule{display:flex; align-items:center; gap:.75rem; margin:clamp(.45rem,1.3vh,.8rem) 0 clamp(.4rem,1.2vh,.7rem);}
+.ag-rule span{flex:none; font-size:.62rem; font-weight:800; letter-spacing:.17em;
+  text-transform:uppercase; color:#a3948a;}
+.ag-rule::after{content:""; flex:1; height:1px; background:var(--line);}
+.ag-cols{flex:1; min-height:0; display:grid; grid-template-columns:.62fr 1.9fr 1.05fr;}
+.ag-col{min-width:0; padding:0 clamp(.85rem,1.9vw,1.6rem);}
+.ag-col:first-child{padding-left:0;} .ag-col:last-child{padding-right:0;}
+.ag-col + .ag-col{border-left:1px solid var(--line);}
+.ag-sh{font-family:'Merriweather',serif; font-weight:700; color:var(--forest);
+  font-size:clamp(.8rem,1.26vw,.98rem); line-height:1.28; margin-bottom:.32rem;
+  display:flex; gap:.42rem; align-items:baseline;}
+.ag-n{flex:none; font-weight:900; color:var(--accent);}
+.ag-item{font-family:'Merriweather',serif; font-size:clamp(.65rem,1vw,.79rem);
+  line-height:1.52; color:#2f3f38; margin-bottom:.32rem; text-align:justify; hyphens:auto;}
+.ag-item:last-child{margin-bottom:0;}
+.ag-item b{font-weight:700; color:var(--forest);}
+.ag-intro{font-family:'Merriweather',serif; font-style:italic;
+  font-size:clamp(.65rem,1vw,.78rem); line-height:1.5; color:#6b7d75; margin-bottom:.42rem;}
+.ag-eg{font-family:'Merriweather',serif; font-size:clamp(.66rem,1.01vw,.78rem);
+  line-height:1.5; color:#5b6b63; margin-bottom:.3rem;}
+.ag-sub{margin-top:clamp(.45rem,1.4vh,.9rem); padding-top:clamp(.4rem,1.1vh,.6rem);
+  border-top:2px solid var(--forest);
+  display:grid; grid-template-columns:auto 1fr; gap:0 clamp(1rem,2.6vw,2.2rem); align-items:baseline;}
+.ag-sublbl{font-size:.62rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--accent); white-space:nowrap;}
+.ag-subtext{font-family:'Merriweather',serif; font-size:clamp(.67rem,1.03vw,.81rem);
+  line-height:1.6; color:#2f3f38;}
+.ag-subtext b{font-weight:700; color:var(--forest);}
+
+/* ══════════ 3 · AT A GLANCE ══════════ */
+.gl-body{flex:1; min-height:0; display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(1rem,3vw,2.6rem);
+  margin-top:clamp(.5rem,1.4vh,.9rem); align-items:start;}
+.gl-list{list-style:none; counter-reset:g; display:flex; flex-direction:column; margin:0; padding:0;}
+.gl-list li{counter-increment:g; position:relative; padding:clamp(.36rem,1.05vh,.58rem) 0 clamp(.36rem,1.05vh,.58rem) 1.9rem;
+  border-bottom:1px solid var(--line); font-family:'Merriweather',serif; font-size:clamp(.74rem,1.15vw,.92rem);
+  line-height:1.5; color:#2f3f38;}
+.gl-list li:first-child{border-top:1px solid var(--line);}
+.gl-list li::before{content:counter(g); position:absolute; left:.1rem; top:clamp(.36rem,1.05vh,.58rem);
+  font-weight:900; color:var(--accent);}
+.gl-list b{color:var(--forest); font-weight:700;}
+.gl-pdf{border-left:1px solid var(--line); padding-left:clamp(.9rem,2.2vw,1.8rem);}
+.gl-pdfh{font-size:.62rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); margin-bottom:.35rem;}
+.gl-pdfp{font-family:'Merriweather',serif; font-size:clamp(.68rem,1.03vw,.82rem); line-height:1.5; color:#2f3f38; margin-bottom:.45rem;}
+.gl-pdfp b{color:var(--forest);}
+.gl-dl{display:flex; flex-direction:column; margin:0;}
+.gl-dl div{padding:clamp(.28rem,.85vh,.42rem) 0; border-top:1px solid var(--line);}
+.gl-dl dt{font-size:clamp(.68rem,1.02vw,.8rem); font-weight:800; color:var(--forest);}
+.gl-dl dd{margin:0; font-family:'Merriweather',serif; font-size:clamp(.62rem,.94vw,.75rem); line-height:1.5; color:#4a5a52;}
+.gl-dl dd b{color:var(--forest);}
+.gl-dl .ag-link{font-family:'Inter',sans-serif; font-size:.96em;}
+
+/* ══════════ the host's daily in-class code ══════════ */
+.r2-code{position:fixed; top:.6rem; left:50%; transform:translateX(-50%); z-index:60; display:flex; align-items:baseline;
+  gap:.6rem; font:inherit; background:#fff; border:2px solid #2f6f6a; border-radius:999px; padding:.3rem 1rem .32rem;
+  box-shadow:0 4px 14px rgba(20,40,30,.18); cursor:pointer;}
+.r2-code span{font-size:.6rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:#2f6f6a;}
+.r2-code b{font:900 1.2rem 'Inter',sans-serif; letter-spacing:.07em; color:#1A3C34;}
+.r2-codebig{position:fixed; inset:0; z-index:61; background:rgba(14,32,28,.86); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.7rem; color:#fff; text-align:center; cursor:pointer; padding:2rem;}
+.r2-codebig[hidden]{display:none;}
+.r2-codebig span{font-size:clamp(.9rem,1.6vw,1.2rem); font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#9fd3c7;}
+.r2-codebig b{font:900 clamp(3rem,11vw,9rem) 'Inter',sans-serif; letter-spacing:.06em; line-height:1;}
+.r2-codebig i{font-style:normal; font-size:clamp(.9rem,1.6vw,1.2rem); color:#d7e7e1;}
+.r2-codebig em{font-family:'Merriweather',serif; font-style:italic; font-size:clamp(.85rem,1.4vw,1.05rem); color:#cfe0da; max-width:44ch; margin-top:.4rem;}
+/* room under the banner for the slides whose content runs to the top edge */
+body.r2-host .cb-root{padding-top:3.2rem;}
+body.r2-host .ag-root{padding-top:2.9rem;}
+
+/* ══════════ 4 · BEFORE YOU UPLOAD ══════════ */
+.ck-body{flex:1; min-height:0; display:grid; grid-template-columns:1.45fr 1fr; gap:clamp(1rem,3vw,2.6rem);
+  margin-top:clamp(.5rem,1.6vh,1rem); align-items:start;}
+.ck-list{display:flex; flex-direction:column;}
+.ck-row{display:flex; gap:clamp(.7rem,1.4vw,1.1rem); align-items:flex-start; padding:clamp(.32rem,1vh,.58rem) 0;
+  border-bottom:1px solid var(--line);}
+.ck-row:first-child{border-top:1px solid var(--line);}
+.ck-box{flex:none; width:clamp(1rem,1.7vw,1.3rem); height:clamp(1rem,1.7vw,1.3rem); border:2px solid var(--accent);
+  border-radius:3px; margin-top:.2rem;}
+.ck-q{font-family:'Merriweather',serif; font-weight:700; color:var(--forest); font-size:clamp(.78rem,1.25vw,.98rem); line-height:1.35;}
+.ck-a{font-size:clamp(.62rem,.95vw,.74rem); line-height:1.45; color:#7d8a84; margin-top:.2rem;}
+.ck-a i{font-style:italic;}
+.ck-conv{border-left:1px solid var(--line); padding-left:clamp(.9rem,2.2vw,1.8rem);}
+.ck-convh{font-size:.62rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:#a3948a; margin-bottom:.45rem;}
+.ck-convb{display:grid; grid-template-columns:clamp(4.2rem,7.4vw,6.2rem) 1fr; gap:.7rem; align-items:start;}
+.ck-svg{width:100%; height:auto; display:block;}
+.cv-in{font:700 13px 'Inter',sans-serif; fill:#2a2a22;} .cv-in.hum{fill:#7a2a2c;}
+.cv-s{font:800 14px 'Inter',sans-serif;}
+.ck-dl{display:flex; flex-direction:column; justify-content:space-between; gap:clamp(.15rem,.6vh,.4rem); height:100%;}
+.ck-dl div{display:flex; flex-direction:column;}
+.ck-dl dt{font-size:clamp(.66rem,1vw,.78rem); font-weight:800; color:var(--forest);}
+.ck-dl dd{font-family:'Merriweather',serif; font-size:clamp(.6rem,.9vw,.72rem); line-height:1.4; color:#5b6b63;}
+.ck-cnote{margin-top:.7rem; font-family:'Merriweather',serif; font-style:italic; font-size:clamp(.6rem,.9vw,.72rem);
+  line-height:1.5; color:#7d8a84;}
+
+/* a 720p projector has ~16px less than the handout needs: tighten type, not content */
+@media(max-height:780px) and (min-width:1081px){
+  .ag-obj{font-size:.72rem; line-height:1.45;}
+  .ag-item{font-size:.66rem; line-height:1.44; margin-bottom:.26rem;}
+  .ag-intro,.ag-eg{font-size:.65rem; line-height:1.42; margin-bottom:.28rem;}
+  .r2-fp{font-size:.67rem; line-height:1.42;}
+  .ag-meta{margin:.2rem 0 .3rem; padding:.24rem 0;}
+  .ag-rule{margin:.35rem 0 .32rem;}
+  .ag-subtext{font-size:.67rem; line-height:1.45;}
+}
+@media(max-width:1080px){
+  .ag-cols{grid-template-columns:1fr; overflow-y:auto;}
+  .ag-col{padding:.6rem 0; border-left:0 !important; border-top:1px solid var(--line);}
+  .ag-col:first-child{border-top:0;}
+  .ag-item{text-align:left;}
+  .ag-meta{grid-template-columns:1fr 1fr;}
+  .ag-sub{grid-template-columns:1fr; gap:.25rem;}
+  .ck-body,.gl-body{grid-template-columns:1fr;}
+  .gl-pdf{border-left:0; padding-left:0;}
+  .ck-conv{border-left:0; padding-left:0;}
+}
+
+
 /* ══════════ CYCLE SYSTEMS BUILDER (cb-*) ══════════ */
 .cb-slide{background:linear-gradient(160deg,#f9f8f4,#f1efe7); padding:0;}
 .cb-root [hidden]{display:none !important;}
@@ -476,30 +637,111 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   .cb-pal{grid-column:1 / -1; flex-direction:row; overflow-x:auto; overflow-y:hidden; max-height:7.5rem;}
   .cb-pg{min-width:11rem;}
 }
-
-
-/* standalone only: no deck chrome, so reclaim the side padding and give the
-   engine's bottom-right footer its own strip */
-.cb-root{padding-inline:clamp(.9rem,2.4vw,1.8rem); bottom:1.5rem;}
-.footer{left:0; right:0; bottom:.4rem; text-align:center; color:#a3a094;}
-@media(max-width:900px){
-  body{overflow:auto;}
-  .deck{position:static;}
-  .slide{position:static; min-height:100vh; display:block;}
-  .cb-root{position:relative; min-height:100vh; padding-bottom:1rem;}
-  .cb-body{grid-template-columns:1fr; grid-template-rows:auto 62vh auto;}
-  .cb-pal{max-height:none; flex-direction:column; overflow:visible;}
-  .footer{position:static; text-align:right; padding:.8rem;}
-}
 </style>
 </head>
 <body>
-<div class="deck">
-<section class="slide cb-slide active" data-type="cyclebuilder" style="--accent:#8a5a2b">
+<div class="topbar"><div class="progress" id="progress"></div></div>
+
+<div class="deck" id="deck">
+<section class="slide ti-slide" data-type="r2title" style="--accent:#2f6f6a">
+  <svg class="ti-art" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><filter id="r2w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11"/><feGaussianBlur stdDeviation=".7"/></filter><filter id="r2r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter><radialGradient id="r2sun"><stop offset="0" stop-color="#f2b866" stop-opacity=".55"/><stop offset="1" stop-color="#f2b866" stop-opacity="0"/></radialGradient></defs><g filter="url(#r2w)"><circle cx="850" cy="98" r="88" fill="url(#r2sun)"/><circle cx="850" cy="98" r="27" fill="#f0b765" opacity=".6"/><path d="M430 336 L500 300 L560 318 L640 276 L705 304 L770 270 L850 298 L930 280 L1020 300 L1020 372 L430 372 Z" fill="#c4b3c6" opacity=".42"/><path d="M470 352 L560 326 L650 342 L740 318 L830 340 L930 322 L1020 336 L1020 380 L470 380 Z" fill="#b99f92" opacity=".42"/><path d="M-20 384 Q200 372 420 380 T760 378 T1020 380 L1020 500 L-20 500 Z" fill="#ead2aa" opacity=".9"/><path d="M-20 404 Q300 398 520 404 T760 402 T1020 400 L1020 500 L-20 500 Z" fill="#b48558" opacity=".5"/><path d="M-20 452 Q300 446 560 452 T820 452 T1020 448 L1020 500 L-20 500 Z" fill="#8f6643" opacity=".35"/><path d="M572 132 C556 132 556 108 574 106 C574 82 606 76 616 92 C626 72 664 76 664 100 C688 98 690 132 668 132 Z" fill="#dfe6ec" opacity=".95"/><path d="M757 386 V188 Q770 170 783 188 V386 Z M757 292 H736 Q726 292 726 280 V236 Q735 226 744 236 V276 H757 Z M783 262 H802 V212 Q811 202 820 212 V258 Q820 272 806 272 H783 Z" fill="#7d9a63" opacity=".85"/><path d="M612 386 q6 -26 18 -30 q12 4 18 30 Z M884 384 q8 -22 20 -26 q12 6 16 26 Z" fill="#8f9a5d" opacity=".7"/></g><g filter="url(#r2r)" fill="none" stroke="#4a3c2a" stroke-linecap="round" stroke-linejoin="round"><circle cx="850" cy="98" r="27" stroke-width="1.6" opacity=".65"/><path d="M572 132 C556 132 556 108 574 106 C574 82 606 76 616 92 C626 72 664 76 664 100 C688 98 690 132 668 132 Z" stroke-width="2"/><path d="M590 144 l-5 12 M606 146 l-5 12 M622 144 l-5 12 M638 146 l-5 12 M654 144 l-5 12" stroke-width="1.6" opacity=".55"/><path d="M420 380 Q590 377 760 378 T1020 380" stroke-width="1.8" opacity=".75"/><path d="M-20 404 Q300 398 520 404 T760 402 T1020 400" stroke-width="1.2" stroke-dasharray="5 6" opacity=".55"/><path d="M757 386 V188 Q770 170 783 188 V386 M757 292 H736 Q726 292 726 280 V236 Q735 226 744 236 V276 H757 M783 262 H802 V212 Q811 202 820 212 V258 Q820 272 806 272 H783" stroke-width="2.2"/><path d="M766 196 V382 M774 196 V382 M735 244 V282 M811 216 V262" stroke-width="1" opacity=".5"/><path d="M760 386 q-20 14 -48 18 M766 388 q-6 18 -24 34 M774 388 q8 20 26 30 M780 386 q22 12 50 14" stroke-width="1.3" opacity=".7"/><path d="M612 386 q6 -26 18 -30 q12 4 18 30 M620 384 l6 -18 M636 384 l-4 -20 M884 384 q8 -22 20 -26 q12 6 16 26 M894 382 l6 -16 M910 382 l-2 -18" stroke-width="1.5"/><path d="M640 432 a3 2 0 1 0 .1 0 M700 468 a4 2.5 0 1 0 .1 0 M880 430 a3 2 0 1 0 .1 0 M950 470 a4 2.5 0 1 0 .1 0" stroke-width="1.2" opacity=".6"/></g><g filter="url(#r2r)" fill="none" stroke="#4a3c2a" stroke-width="2.6" stroke-linecap="round"><path d="M622 156 C560 230 556 340 600 418"/><path d="M676 440 C712 420 742 360 754 312"/><path d="M778 160 C776 108 736 86 676 100"/></g><path d="M600.0 418.0 L589.6 410.3 L598.8 405.1 Z" fill="#4a3c2a"/><path d="M754.0 312.0 L756.3 324.8 L746.0 322.2 Z" fill="#4a3c2a"/><path d="M676.0 100.0 L686.4 92.1 L688.8 102.5 Z" fill="#4a3c2a"/><g class="ti-tok"><circle r="10" fill="#fffaf1" stroke="#2f6f6a" stroke-width="1.8"/><text y="4.5" text-anchor="middle" class="ti-tokt">N</text><animateMotion dur="12s" repeatCount="indefinite" begin="0s" path="M622 156 C560 230 556 340 600 418 C640 452 660 446 676 440 C712 420 742 360 754 312 L770 200 C776 108 736 86 676 100 C650 106 630 130 622 156 Z"/></g><g class="ti-tok"><circle r="10" fill="#fffaf1" stroke="#2f6f6a" stroke-width="1.8"/><text y="4.5" text-anchor="middle" class="ti-tokt">C</text><animateMotion dur="12s" repeatCount="indefinite" begin="-4s" path="M622 156 C560 230 556 340 600 418 C640 452 660 446 676 440 C712 420 742 360 754 312 L770 200 C776 108 736 86 676 100 C650 106 630 130 622 156 Z"/></g><g class="ti-tok"><circle r="10" fill="#fffaf1" stroke="#2f6f6a" stroke-width="1.8"/><text y="4.5" text-anchor="middle" class="ti-tokt">O</text><animateMotion dur="12s" repeatCount="indefinite" begin="-8s" path="M622 156 C560 230 556 340 600 418 C640 452 660 446 676 440 C712 420 742 360 754 312 L770 200 C776 108 736 86 676 100 C650 106 630 130 622 156 Z"/></g><text x="618" y="117" text-anchor="middle" class="ti-pool">air</text><text x="830" y="336" class="ti-pool">plants</text><text x="842" y="474" class="ti-pool">soil</text><text x="548" y="290" text-anchor="end" class="ti-proc">to the soil</text><text x="702" y="456" class="ti-proc">into plants</text><text x="728" y="74" text-anchor="middle" class="ti-proc">back to the air</text>
+  </svg>
+  <div class="slide-inner col ti-root">
+    <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment Practice</div>
+    <h1 class="ti-mega">Mapping a<br>Biogeochemical Cycle</h1>
+    <p class="ti-sub">Describe one cycle, map how it moves through an ecosystem, and show where human activity changes it.</p>
+    <div class="ti-tag">SOS 110 &nbsp;&middot;&nbsp; Building a Sustainable World</div>
+  </div>
+  <div class="footer"></div>
+<script>(function(){
+  if(!new URLSearchParams(location.search).has('host') || document.querySelector('.r2-code')) return;
+  /* the shared daily in-class code: identical to inclass_code.icCode and the decks' attendance code (2026-12-23) */
+    function r2Code(d){
+      var W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
+        'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+        'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+        'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+        'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+        'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), s='sos110|attend|'+key+'|ocotillo', h=2166136261;
+      for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+      h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90); }
+    function r2Norm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+    /* the date (as a Date) whose code matches, looking back `days` days, or null */
+    function r2CodeMatch(c,days){ var t=r2Norm(c); if(!t) return null; var d=new Date();
+      for(var i=0;i<=days;i++){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i); if(r2Norm(r2Code(x))===t) return x; }
+      return null; }
+    function r2DayLabel(d){ return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+  var b=document.createElement('button'), big=document.createElement('div');
+  b.type='button'; b.className='r2-code'; b.title='Click to show the code full-screen';
+  big.className='r2-codebig'; big.hidden=true;
+  big.innerHTML='<span>Today&rsquo;s in-class code</span><b></b><i></i>'+
+    '<em>Type it into the In-class code box in the builder. It counts as your attendance.</em>';
+  function paint(){ var d=new Date(), c=r2Code(d);
+    b.innerHTML='<span>In-class code</span><b>'+c+'</b>';
+    big.querySelector('b').textContent=c; big.querySelector('i').textContent=r2DayLabel(d); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); big.hidden=!big.hidden; });
+  big.addEventListener('click',function(){ big.hidden=true; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') big.hidden=true; });
+  document.body.appendChild(b); document.body.appendChild(big); document.body.classList.add('r2-host');
+  paint(); setInterval(paint,60000);   /* a deck left open past midnight rolls over to the new day's code */
+})();</script>
+</section>
+<section class="slide ag-slide" data-type="assign" style="--accent:#2f6f6a">
+  <div class="slide-inner col ag-root">
+    <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment Practice</div>
+    <h2 class="heading ag-h">The Assignment at a Glance</h2>
+    <div class="ag-meta">
+      <div><dt>Duration</dt><dd>50 minutes</dd></div>
+      <div><dt>Group size</dt><dd>Varies. Work with the students around you.</dd></div>
+      <div><dt>Tool</dt><dd>The <b>Cycle Systems Builder</b>, the last slide of this deck</dd></div>
+      <div><dt>Tutorial</dt><dd>Dr. Ted Pavlic, <a class="ag-link" href="https://www.youtube.com/watch?v=Xjf114SyG6g" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Drawing Causal Loop Diagrams in Insight Maker</a></dd></div>
+    </div>
+    <p class="ag-obj"><b>Objective.</b> Describe a major biogeochemical cycle and analyze its interactions with
+      human activities to evaluate its role in supporting Earth&rsquo;s life-supporting systems.
+      <i>The full instructions are on Canvas.</i></p>
+    <div class="gl-body">
+      <ol class="gl-list"><li><b>Pick one cycle:</b> nitrogen, phosphorus, carbon, water, or oxygen.</li><li><b>Pick a place:</b> the Sonoran Desert (Phoenix area), or a comparable ecosystem such as a tropical forest, temperate forest, or savanna.</li><li><b>Top: title and in-class code:</b> name your cycle and ecosystem, and type today&rsquo;s code from the screen. <b>The code counts as your attendance.</b></li><li><b>Middle: the diagram:</b> stocks (pools), labeled flows (processes) with clear arrows, and <b>2&ndash;3 human impacts</b> marked with icons.</li><li><b>Bottom: summary:</b> a brief, original synthesis of how the cycle behaves in your ecosystem.</li><li><b>Submit:</b> click <b>Save as PDF</b> in the builder. <b>Every student</b> uploads their own copy to Canvas.</li></ol>
+      <div class="gl-pdf">
+        <div class="gl-pdfh">Saving your PDF</div>
+        <p class="gl-pdfp"><b>Save as PDF</b> opens your browser&rsquo;s <i>print</i> window. Don&rsquo;t pick a
+          printer: change where it goes to a PDF, then save the file and upload it.</p>
+        <dl class="gl-dl"><div><dt>Windows</dt><dd>set <b>Printer</b> or <b>Destination</b> to <i>Save as PDF</i> or <i>Microsoft Print to PDF</i>.<br><a class="ag-link" href="https://pureinfotech.com/print-pdf-windows-11-10/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">How to print to PDF on Windows 11 and 10</a></dd></div><div><dt>Mac</dt><dd>click the <b>PDF</b> menu at the bottom of the window, then <i>Save as PDF</i>.<br><a class="ag-link" href="https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Apple Support: Save a document as a PDF</a></dd></div><div><dt>Chromebook or Chrome</dt><dd>set <b>Destination</b> to <i>Save as PDF</i>, then <b>Save</b>.<br><a class="ag-link" href="https://support.google.com/chrome/answer/1069693" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Google Chrome Help: Print from Chrome</a></dd></div><div><dt>Firefox</dt><dd>set <b>Destination</b> to <i>Save to PDF</i>.<br><a class="ag-link" href="https://support.mozilla.org/en-US/kb/how-print-web-pages-firefox" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Mozilla Support: Print web pages in Firefox</a></dd></div></dl>
+      </div>
+    </div>
+  </div>
+  <div class="footer"></div>
+</section>
+<section class="slide ag-slide" data-type="checklist" style="--accent:#2f6f6a">
+  <div class="slide-inner col ag-root">
+    <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment Practice</div>
+    <h2 class="heading ag-h">Before You Upload</h2>
+    <p class="ag-obj"><b>Student self-assessment checklist.</b> Before uploading your file, verify that
+      you can answer <b>Yes</b> to all of the following.</p>
+    <div class="ck-body">
+      <div class="ck-list"><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Did you map and clearly label all major stocks, pools, or reservoirs?</p><p class="ck-a">The builder&rsquo;s panel ticks this at three or more stocks, every one named.</p></div></div><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Did you explicitly show the directional processes and flows using clear arrows?</p><p class="ck-a">Every flow piped to a stock, and named after its process.</p></div></div><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Did you illustrate and explain at least two concrete human impacts or disruptions?</p><p class="ck-a">Two human impacts on the diagram, each explained in <i>Summary</i>.</p></div></div><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Is your diagram grounded in an appropriate, clearly identified ecosystem context?</p><p class="ck-a">A cycle and an ecosystem chosen in the title band.</p></div></div><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Did you write your summary?</p><p class="ck-a">The synthesis statement, in <i>Summary</i>.</p></div></div><div class="ck-row"><span class="ck-box" aria-hidden="true"></span><div><p class="ck-q">Did you include a title and the in-class code (or verification of collaboration)?</p><p class="ck-a">The code field turns green when it matches the code on the screen.</p></div></div></div>
+      <div class="ck-conv">
+        <div class="ck-convh">Drawing conventions</div>
+        <div class="ck-convb"><svg viewBox="0 0 124 346" class="ck-svg" aria-hidden="true"><rect x="14" y="14" width="96" height="40" rx="3" fill="#fffaf1" stroke="#7a5a2f" stroke-width="2.4"/><text x="62" y="39" text-anchor="middle" class="cv-in">Soil N</text><path d="M14 104 H98" stroke="#4a3c2a" stroke-width="9"/><path d="M14 104 H98" stroke="#fffaf1" stroke-width="4.4"/><path d="M110 104 l-13 -7 v14 Z" fill="#4a3c2a"/><path transform="translate(56,104)" d="M-13 -8 L13 8 V-8 L-13 8 Z" fill="#fffaf1" stroke="#2f5f5a" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 104 V90" stroke="#2f5f5a" stroke-width="2"/><circle cx="56" cy="85" r="4.5" fill="#fffaf1" stroke="#2f5f5a" stroke-width="2"/><path transform="translate(30,164) scale(.8)" d="M-20 7 C-27 7 -27 -5 -19 -5 C-19 -15 -5 -17 -2 -9 C3 -15 16 -12 15 -4 C24 -4 24 9 16 9 Z" fill="#fffaf1" stroke="#4a3c2a" stroke-width="2"/><path d="M48 164 H98" stroke="#4a3c2a" stroke-width="9"/><path d="M48 164 H98" stroke="#fffaf1" stroke-width="4.4"/><path d="M110 164 l-13 -7 v14 Z" fill="#4a3c2a"/><path transform="translate(72,164)" d="M-13 -8 L13 8 V-8 L-13 8 Z" fill="#fffaf1" stroke="#2f5f5a" stroke-width="2.2" stroke-linejoin="round"/><path d="M72 164 V150" stroke="#2f5f5a" stroke-width="2"/><circle cx="72" cy="145" r="4.5" fill="#fffaf1" stroke="#2f5f5a" stroke-width="2"/><path d="M14 222 Q60 200 100 222" fill="none" stroke="#2f6b3f" stroke-width="2.6"/><path d="M108 226 l-14 -1 l7 -11 Z" fill="#2f6b3f"/><circle cx="58" cy="212" r="9" fill="#fffaf1" stroke="#2f6b3f" stroke-width="2"/><text x="58" y="217" text-anchor="middle" class="cv-s" fill="#2f6b3f">+</text><path d="M14 262 Q60 240 100 262" fill="none" stroke="#A4373A" stroke-width="2.6"/><path d="M108 266 l-14 -1 l7 -11 Z" fill="#A4373A"/><circle cx="58" cy="252" r="9" fill="#fffaf1" stroke="#A4373A" stroke-width="2"/><text x="58" y="257" text-anchor="middle" class="cv-s" fill="#A4373A">−</text><rect x="14" y="296" width="96" height="38" rx="11" fill="#fbeeec" stroke="#A4373A" stroke-width="2.2"/><path transform="translate(34,315) scale(.62)" d="M-18 7 v-6 l6 -9 h17 l7 9 h4 v6 Z M-10 5 a4 4 0 1 0 .1 0 M10 5 a4 4 0 1 0 .1 0" fill="none" stroke="#A4373A" stroke-width="3.2" stroke-linejoin="round"/><text x="70" y="320" text-anchor="middle" class="cv-in hum">Traffic</text></svg><dl class="ck-dl"><div><dt>Stock</dt><dd>a box for each pool or reservoir</dd></div><div><dt>Flow</dt><dd>a pipe with a valve, labeled with its process; the head shows direction</dd></div><div><dt>Cloud</dt><dd>where matter enters from, or leaves to, outside your system</dd></div><div><dt>+ arrow</dt><dd>the two change in the same direction</dd></div><div><dt>&minus; arrow</dt><dd>the two change in opposite directions</dd></div><div><dt>Human touchpoint</dt><dd>an icon card, wired to the process it changes</dd></div></dl></div>
+        <p class="ck-cnote">The same marks work in InsightMaker, Miro or Canva. Watch Dr. Pavlic&rsquo;s
+          tutorial for the causal-loop half.</p>
+      </div>
+    </div>
+    <div class="ag-sub">
+      <div class="ag-sublbl">Then</div>
+      <p class="ag-subtext">Every student uploads <b>their own copy</b> on Canvas. In the builder,
+        <b>Save as PDF</b> makes the file to upload, and <b>Save</b> keeps a copy of your work you can open
+        again later.</p>
+    </div>
+  </div>
+  <div class="footer"></div>
+</section>
+<section class="slide cb-slide" data-type="cyclebuilder" style="--accent:#8a5a2b">
   <div class="cb-root" data-cb>
     <div class="cb-top">
       <div class="cb-titlewrap">
-        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment 2</div>
+        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; In-class Assignment Practice</div>
         <h2 class="heading cb-h">Cycle Systems Builder</h2>
       </div>
       <div class="cb-toolbar">
@@ -725,21 +967,22 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       </div>
     </div>
   </div>
-  <div class="footer">SOS 110 &middot; Building a Sustainable World &nbsp;·&nbsp; In-class Assignment 2</div>
+  <div class="footer"></div>
   <script>(function(){
     var root=document.currentScript.closest('.cb-slide');
     if(!root||root.dataset.wired) return; root.dataset.wired='1';
     var wrap=root.querySelector('[data-cb]'), svg=wrap.querySelector('[data-svg]');
     var G=svg.querySelector('[data-g]'), RUB=svg.querySelector('[data-rub]'), cvwrap=wrap.querySelector('[data-cvwrap]');
     var STORE='sos110-review2-cycle:v1';
+    /* the shared daily in-class code: identical to inclass_code.icCode and the decks' attendance code (2026-12-23) */
     function r2Code(d){
       var W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
-             'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','CALICHE','TORTOISE',
-             'BOBCAT','CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON',
-             'OWL','WREN','LIZARD','TOAD','BEETLE','MOTH','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE',
-             'CLOUD','THUNDER','RAIN','DUST','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN',
-             'MARIGOLD','POPPY','LUPINE','SAGE','FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
-      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), s='sos110|review2|'+key+'|cholla', h=2166136261;
+        'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+        'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+        'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+        'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+        'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), s='sos110|attend|'+key+'|ocotillo', h=2166136261;
       for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
       h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90); }
     function r2Norm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
@@ -1542,7 +1785,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       var doc2='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+
         '<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">'+
         '<style>'+PRINT_CSS+'</style></head><body>'+
-        '<header><div><div class="k">SOS 110 &middot; In-class Assignment 2</div><h1>'+esc(title)+'</h1><div class="meta">'+meta.join(' &nbsp;&middot;&nbsp; ')+'</div></div>'+codeBox+'</header>'+
+        '<header><div><div class="k">SOS 110 &middot; In-class Assignment Practice</div><h1>'+esc(title)+'</h1><div class="meta">'+meta.join(' &nbsp;&middot;&nbsp; ')+'</div></div>'+codeBox+'</header>'+
         '<figure><svg viewBox="'+vb.map(r1).join(' ')+'" xmlns="http://www.w3.org/2000/svg">'+diagram(true)+'</svg><figcaption>'+legend+'</figcaption></figure>'+
         '<section><h2>Summary</h2>'+(String(doc.summary||'').trim()? '<p class="syn">'+pesc(doc.summary.trim())+'</p>' : '<p class="syn miss">No synthesis statement yet.</p>')+humHTML+'</section>'+
         '<footer>Built in the Cycle Systems Builder. SOS 110. Every student uploads their own copy on Canvas.</footer></body></html>';
@@ -1565,5 +1808,112 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   })();</script>
 </section>
 </div>
+
+<button class="nav-btn prev" onclick="prev()" aria-label="Previous slide">&#8249;</button>
+<button class="nav-btn next" onclick="next()" aria-label="Next slide">&#8250;</button>
+
+<div class="hud">
+  <button onclick="prev()" title="Previous (left arrow)">&#8249;</button>
+  <span class="counter" id="counter">1 / 4</span>
+  <button onclick="next()" title="Next (right arrow)">&#8250;</button>
+  <button onclick="toggleMenu()" title="Slide menu (O)">&#9776;</button>
+  <button onclick="toggleFs()" title="Fullscreen (F)">&#9974;</button>
+</div>
+
+<div class="menu" id="menu">
+  <button class="menu-close" onclick="toggleMenu(false)" aria-label="Close menu">&times;</button>
+  <h3>In-class Assignment Practice &middot; Jump to a slide</h3>
+  <div class="menu-grid"><button class="menu-item" data-go="0"><span class="menu-num">1</span>Title</button><button class="menu-item" data-go="1"><span class="menu-num">2</span>The Assignment</button><button class="menu-item" data-go="2"><span class="menu-num">3</span>Before You Upload</button><button class="menu-item" data-go="3"><span class="menu-num">4</span>★ Cycle Systems Builder</button></div>
+</div>
+
+<script>
+// A game slide's inline script runs BEFORE this one (slides are emitted above the
+// shared script tag), so whichever gets there first creates the promise and the
+// other reuses it. POLL_JS resolves it once the live backend is ready.
+if(!window.__deckLiveReady){
+  window.__deckLiveReady = new Promise(function(res){ window.__deckLiveResolve = res; });
+}
+const slides = Array.from(document.querySelectorAll('.slide')).filter(s => !s.closest('.sp-pop'));   // slides inside a pop-up are not deck slides
+let cur = 0;
+const progress = document.getElementById('progress');
+const counter  = document.getElementById('counter');
+const menu = document.getElementById('menu');
+
+// ── staged reveals ─────────────────────────────────────────────────────────
+// A slide can hold .stage-item elements that the clicker uncovers one at a
+// time before moving on. Slides without them are unaffected.
+function stageItems(s){ return Array.prototype.slice.call(s.querySelectorAll('.stage-item')); }
+function stageShown(s){ return stageItems(s).filter(function(e){ return e.classList.contains('shown'); }).length; }
+function setStage(s, n){ stageItems(s).forEach(function(e, i){ e.classList.toggle('shown', i < n); }); }
+
+function hydrate(i){
+  if(i < 0 || i >= slides.length) return;
+  slides[i].querySelectorAll('img[data-src]').forEach(function(im){
+    im.src = im.getAttribute('data-src'); im.removeAttribute('data-src');
+  });
+}
+function show(i, back){
+  i = Math.max(0, Math.min(slides.length-1, i));
+  slides[cur].classList.remove('active');
+  cur = i;
+  const s = slides[cur];
+  s.classList.add('active');
+  const f = s.querySelector('iframe[data-src]');
+  if(f && !f.src){ f.src = f.getAttribute('data-src'); }
+  // photos arrive with their slide, plus the neighbours so paging stays instant.
+  // Every slide is stacked at inset:0, so loading="lazy" alone would still fetch
+  // the whole deck's images on load — 23 MB on a phone, for one slide.
+  hydrate(cur); hydrate(cur+1); hydrate(cur-1);
+  // arriving forward starts a staged slide covered; stepping back into one
+  // shows everything, so you don't have to click through it again
+  const st = stageItems(s);
+  if(st.length){ setStage(s, back ? st.length : 0); }
+  progress.style.width = ((cur+1)/slides.length*100)+'%';
+  var ac = (getComputedStyle(s).getPropertyValue('--accent') || '').trim();
+  progress.style.background = ac || 'var(--green-light)';
+  counter.textContent = (cur+1)+' / '+slides.length;
+  location.hash = 'slide-'+(cur+1);
+}
+// A bespoke slide may claim a clicker press by defining s.__deckNext / s.__deckPrev
+// and returning true (e.g. a host-run game that reveals and advances on the clicker).
+// Slides without them are unaffected.
+function next(){
+  const s = slides[cur], n = stageItems(s).length;
+  if(typeof s.__deckNext === 'function' && s.__deckNext()) return;
+  if(n){ const k = stageShown(s); if(k < n){ setStage(s, k + 1); return; } }
+  show(cur+1);
+}
+function prev(){
+  const s = slides[cur];
+  if(typeof s.__deckPrev === 'function' && s.__deckPrev()) return;
+  if(stageItems(s).length){ const k = stageShown(s); if(k > 0){ setStage(s, k - 1); return; } }
+  show(cur-1, true);
+}
+
+document.addEventListener('keydown', e=>{
+  if(menu.classList.contains('open')){ if(e.key==='Escape') toggleMenu(false); return; }
+  // let focused form fields keep their keys (typing, sliders), and let Space activate a focused button
+  const tg = e.target;
+  if(tg && tg.closest && tg.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+  if(e.key===' ' && tg && tg.closest && tg.closest('button, [role="button"], a[href]')) return;
+  switch(e.key){
+    case 'ArrowRight': case 'PageDown': case ' ': e.preventDefault(); next(); break;
+    case 'ArrowLeft':  case 'PageUp': e.preventDefault(); prev(); break;
+    case 'Home': show(0); break;
+    case 'End': show(slides.length-1); break;
+    case 'f': case 'F': toggleFs(); break;
+    case 'o': case 'O': toggleMenu(); break;
+  }
+});
+function toggleFs(){ if(!document.fullscreenElement){ document.documentElement.requestFullscreen?.(); } else { document.exitFullscreen?.(); } }
+function toggleMenu(force){ const open = force===undefined ? !menu.classList.contains('open') : force; menu.classList.toggle('open', open); }
+document.querySelectorAll('.menu-item').forEach(b=> b.addEventListener('click', ()=>{ show(+b.dataset.go); toggleMenu(false); }));
+
+const m = (location.hash||'').match(/slide-(\d+)/);
+const start = m ? (+m[1]-1) : 0;
+slides.forEach(s=>s.classList.remove('active'));
+show(start);
+</script>
+
 </body>
 </html>
