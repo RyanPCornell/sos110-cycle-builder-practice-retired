@@ -1,4 +1,4 @@
-# Cycle Systems Builder · SOS 110 In-Class Review Assignment 2
+# Cycle Systems Builder · SOS 110 In-class Assignment 2
 
 Map one biogeochemical cycle (nitrogen, phosphorus, carbon, water or oxygen) as a
 system: stocks, flows between them, the conditions and human impacts that speed or
