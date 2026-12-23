@@ -4,7 +4,7 @@ Map one biogeochemical cycle (nitrogen, phosphorus, carbon, water or oxygen) as 
 system: stocks, flows between them, the conditions and human impacts that speed or
 slow those flows, and the feedback loops they make.
 
-**Live:** https://ryanpcornell.github.io/sos110-cycle-systems-builder/
+**Live:** https://ryanpcornell.github.io/sos110-in-class-assignment-practice/
 
 - **Save** downloads a `.cycle.json` file; **Open** reads it back on any computer.
   Work also autosaves in the browser as it changes.
@@ -14,4 +14,4 @@ slow those flows, and the feedback loops they make.
 
 Nothing is uploaded anywhere. Built from `_deck-builder/review2_cycle_builder.py`
 via `review2_cycle_builder_standalone.py`; the same tool is the last slide of
-https://ryanpcornell.github.io/sos110-review-assignment-2/.
+https://ryanpcornell.github.io/sos110-in-class-assignment-2/.
